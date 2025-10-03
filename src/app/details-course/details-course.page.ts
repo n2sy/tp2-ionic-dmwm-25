@@ -35,7 +35,7 @@ export class DetailsCoursePage {
         {
           text: 'Oui',
           handler: () => {
-            this.courseSer.deleteCourse(this.selectedCourse.id);
+            this.courseSer.deleteCourseV2(this.selectedCourse.id);
             this.presentToast();
             this.router.navigateByUrl("/")
           },

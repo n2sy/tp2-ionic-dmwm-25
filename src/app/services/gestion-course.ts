@@ -41,5 +41,15 @@ export class GestionCourse {
         let i = this.allCourses.findIndex(element => element.id == selectedId)
         this.allCourses.splice(i, 1)
     }
+    deleteCourseV2(selectedId) {
+       this.allCourses = this.allCourses.filter(element => element.id != selectedId);
+       console.log(this.allCourses);
+       
+    }
+    
+    addCourse(newCourse) {
+        newCourse.id = crypto.randomUUID();
+        this.allCourses.push(newCourse)
+    }
   
 }

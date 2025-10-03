@@ -20,15 +20,18 @@
                     <ion-input type="url" formControlName="logo"></ion-input>
                     
                     @if (addForm.get('logo').value) {
-                        <ion-img [src]="addForm.get('logo').value">
-                        </ion-img>
+                        <div class="image-preview">
+                            <img [src]="addForm.get('logo').value">
+                          
+                            
+                        </div>
                         
                     }
                     @else {
                         <ion-label>Pas d'aperçu disponible</ion-label>
                     }
                     
-                    <p> {{ Logo }} </p>
+               
                 </ion-card-content>
             </ion-card>
             <ion-card>
@@ -49,8 +52,44 @@
                  
                 </ion-card-content>
             </ion-card>
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Photos additonnelles</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    @if(!temporaryPhotos.length) {
+                        <div class="no-photos">
+                            <ion-label>Aucune photo ajoutée</ion-label>
+                           <ion-button (click)="presentActionSheet()" color="primary" expand="block">Ajouter une photo</ion-button>
+                            
+                        </div>
+                        
+                    }
+                    @else {
+                        <div class="photo-container">
+                            <ion-grid>
+                                <ion-row>
+                                    @for (photo of temporaryPhotos; track $index) {
+                                            <ion-col size="6">
+                                            <ion-item>
+                                                <img style="width: 100%; height: 120px; border-radius : 8px;" [src]="photo">
+                                                <ion-button (click)="deletePhoto($index)" class="delete-button" fill="clear" >
+                                                    <ion-icon color="danger" name="trash-outline"></ion-icon>
+                                                </ion-button>
+                                
+                                            </ion-item>
+                                            
+                                        </ion-col>
+                                        }
+                                </ion-row>
+                            </ion-grid>
+                        </div>
+                    }
+                 
+                </ion-card-content>
+            </ion-card>
          
-          <button type="submit">Submit</button>
+          <ion-button expand="block" color="primary" type="submit">Submit</ion-button>
         </form>
         
     </div>
