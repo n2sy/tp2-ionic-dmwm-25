@@ -5,9 +5,53 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">addCourse</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="ion-margin">
+        <form [formGroup]="addForm" (ngSubmit)="submitHandler()">
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Information du cours</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <ion-label>Titre du cours *</ion-label>
+                    <ion-input type="text" formControlName="title"></ion-input>
+                    <ion-label>Auteur du cours *</ion-label>
+                    <ion-input type="text" formControlName="author"></ion-input>
+                    <ion-label>URL du logo du cours *</ion-label>
+                    <ion-input type="url" formControlName="logo"></ion-input>
+                    
+                    @if (addForm.get('logo').value) {
+                        <ion-img [src]="addForm.get('logo').value">
+                        </ion-img>
+                        
+                    }
+                    @else {
+                        <ion-label>Pas d'aperçu disponible</ion-label>
+                    }
+                    
+                    <p> {{ Logo }} </p>
+                </ion-card-content>
+            </ion-card>
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Mots-clés</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <ion-label>Ajouter un mot-clè</ion-label>
+                    <ion-input (keyup.space)="addKeyword()" [ngModelOptions]="{standalone : true}" [(ngModel)]="inputKeywords"
+                    type="text" ></ion-input>
+                    
+                    <div class="keywords-container">
+                        @for (keyword of Keywords; track $index) {
+                            <ion-chip (click)="deleteKeyword($index)" color="primary"> {{ keyword }} </ion-chip>
+                            
+                        }
+                    </div>
+                 
+                </ion-card-content>
+            </ion-card>
+         
+          <button type="submit">Submit</button>
+        </form>
+        
+    </div>
 </ion-content>

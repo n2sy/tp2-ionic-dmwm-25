@@ -36,5 +36,10 @@ export class GestionCourse {
     getCourseById(selectedId) {
        return this.allCourses.find(element => element.id == selectedId )
     }
+    
+    deleteCourse(selectedId) {
+        let i = this.allCourses.findIndex(element => element.id == selectedId)
+        this.allCourses.splice(i, 1)
+    }
   
 }
